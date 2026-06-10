@@ -1,4 +1,5 @@
-import { StyleSheet, Text, View } from "react-native";
+import { useState } from "react";
+import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
 interface ProfileCardProps {
     name: string;
@@ -7,12 +8,18 @@ interface ProfileCardProps {
     bio: string;
 }
 
-export default function ProfileCard({name, studentId, department, bio}: ProfileCardProps) {
-	// Build initials from the name prop
+export default function ProfileCard({ name, studentId, department, bio }: ProfileCardProps) {
+    // Build initials from the name prop
     const initials = name // “Md. Sazid Uddin”
         .split(" ") // ['Md.', 'Sazid', 'Uddin']
         .map((word) => word[0]) // ['M', 'S', 'U']
         .join(""); // 'MSU'
+
+    const [followed, setFollowed] = useState(false);
+
+    const handleFollow = () => {
+        setFollowed(!followed);
+    };
 
     return (
         <View style={styles.card}>
@@ -28,6 +35,11 @@ export default function ProfileCard({name, studentId, department, bio}: ProfileC
             <View style={styles.divider} />
 
             <Text style={styles.bio}>{bio}</Text>
+
+            {/* NEW: Follow button — style changes based on followed state */}
+            <TouchableOpacity style={[styles.button, followed && styles.buttonFollowed]} onPress={handleFollow}>
+                <Text style={[styles.buttonText, followed && styles.buttonTextFollowed]}>{followed ? "Following ✓" : "Follow"}</Text>
+            </TouchableOpacity>
         </View>
     );
 }
@@ -92,5 +104,26 @@ const styles = StyleSheet.create({
         color: "#64748B",
         textAlign: "center",
         lineHeight: 22,
+    },
+    // ADD these new button styles at the bottom:
+    button: {
+        marginTop: 20,
+        paddingVertical: 10,
+        paddingHorizontal: 32,
+        borderRadius: 24,
+        borderWidth: 2,
+        borderColor: "#0D9488",
+        backgroundColor: "transparent",
+    },
+    buttonFollowed: {
+        backgroundColor: "#0D9488", // filled when following
+    },
+    buttonText: {
+        fontSize: 14,
+        fontWeight: "600",
+        color: "#0D9488",
+    },
+    buttonTextFollowed: {
+        color: "#FFFFFF", // white text when following
     },
 });
